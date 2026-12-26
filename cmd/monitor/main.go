@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	modeFlag := flag.String("mode", "", "Output mode: 5h, 7d, or empty for state-based")
+	modeFlag := flag.String("mode", "", "Output mode: 5h, 7d")
 	flag.Parse()
 
 	usage, err := claude.GetUsage()
@@ -20,21 +20,24 @@ func main() {
 		os.Exit(1)
 	}
 
-	mode := *modeFlag
-	if mode == "" {
-		mode = state.GetMode()
-	}
-
-	var pct float64
-	switch mode {
-	case "7d":
-		pct = usage.SevenDay.Utilization
-		fmt.Printf("7d %.0f%%", pct)
-	case "5h":
-		pct = usage.FiveHour.Utilization
-		fmt.Printf("5h %.0f%%", pct)
-	default:
-		pct = usage.FiveHour.Utilization
+	if *modeFlag != "" {
+		// Flag mode: output just the percentage (label provides the prefix)
+		var pct float64
+		if *modeFlag == "7d" {
+			pct = usage.SevenDay.Utilization
+		} else {
+			pct = usage.FiveHour.Utilization
+		}
+		fmt.Printf("%.0f%%", pct)
+	} else {
+		// Default: output with CLAUDE prefix
+		mode := state.GetMode()
+		var pct float64
+		if mode == "7d" {
+			pct = usage.SevenDay.Utilization
+		} else {
+			pct = usage.FiveHour.Utilization
+		}
 		fmt.Printf("CLAUDE %.0f%%", pct)
 	}
 }
