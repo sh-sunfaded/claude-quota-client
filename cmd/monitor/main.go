@@ -12,21 +12,18 @@ func main() {
 	usage, err := claude.GetUsage()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		fmt.Print("C:ERR")
+		fmt.Print("CLAUDE:ERR")
 		os.Exit(1)
 	}
 
 	mode := state.GetMode()
 
 	var pct float64
-	var label string
 	if mode == "7d" {
 		pct = usage.SevenDay.Utilization
-		label = "7d"
 	} else {
 		pct = usage.FiveHour.Utilization
-		label = "5h"
 	}
 
-	fmt.Printf("C:%s %.0f%%", label, pct)
+	fmt.Printf("CLAUDE %.0f%%", pct)
 }
