@@ -8,7 +8,7 @@ buildGoModule rec {
     owner = "sh-sunfaded";
     repo = "claude-quota-client";
     rev = "v${version}";
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-6lW9mmwnV40OxGCsTVsh4bLDhnaTEgYR+9yPL0+oSgA=";
   };
 
   vendorHash = null; # No external Go dependencies
