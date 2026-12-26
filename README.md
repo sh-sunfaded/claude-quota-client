@@ -1,39 +1,37 @@
 # claude-quota-client
 
-Claude APIのクォータ使用率を ironbar に表示するツール。
+Claudeの使用率(直近5時間と7日間)を、ステータスバーの [ironbar](https://github.com/JakeStanger/ironbar) に表示するツールです。
 
-## 機能
+## 必要なもの
 
-- 5時間 / 7日のクォータ使用率をリアルタイム表示
-- ironbarの custom module (button + popup) でクリック時に詳細表示
-- Nix パッケージ対応
+- Linux、Nix、ironbar
+- Claude Codeでログイン済みであること(`~/.claude/.credentials.json` のログイン情報を使います)
+
+環境変数 `CLAUDE_CODE_OAUTH_TOKEN` があれば、そちらを優先します。
 
 ## インストール
 
-### Nix profile
-
-```bash
-nix profile add --impure --expr 'with (import <nixpkgs> {}); callPackage https://raw.githubusercontent.com/sh-sunfaded/claude-quota-client/v0.1.0/default.nix {}'
-```
-
-### ビルドから
-
-```bash
+```sh
 git clone https://github.com/sh-sunfaded/claude-quota-client
 cd claude-quota-client
 nix-build -E 'with (import <nixpkgs> {}); callPackage ./default.nix {}'
 nix profile add ./result
 ```
 
-## 設定
+## コマンド
 
-### 1. APIキーの設定
+| コマンド | 出力 |
+| --- | --- |
+| `claude-quota-monitor` | `CLAUDE 42%`(5時間か7日間のどちらか) |
+| `claude-quota-monitor --mode 5h` | 5時間の使用率だけ |
+| `claude-quota-monitor --mode 7d` | 7日間の使用率だけ |
+| `claude-quota-toggle` | 1行目の表示を5時間と7日間で切り替え |
 
-```bash
-claude-quota-monitor  # 初回実行でブラウザが開き、認証を行う
-```
+取得に失敗すると `CLAUDE:ERR` と表示します。
 
-### 2. ironbar設定
+## ironbarの設定例
+
+5分ごとに更新し、クリックすると両方の使用率を表示します。`<user>` は自分のユーザー名に変えてください。
 
 ```toml
 [[end]]
@@ -42,7 +40,7 @@ class = "claude-quota"
 
   [[end.bar]]
   type = "button"
-  label = "{{300000:/home/user/.nix-profile/bin/claude-quota-monitor}}"
+  label = "{{300000:/home/<user>/.nix-profile/bin/claude-quota-monitor}}"
   on_click = "popup:toggle"
 
   [[end.popup]]
@@ -51,19 +49,13 @@ class = "claude-quota"
 
     [[end.popup.widgets]]
     type = "label"
-    label = "5h: {{300000:/home/user/.nix-profile/bin/claude-quota-monitor --mode 5h}}"
+    label = "5h: {{300000:/home/<user>/.nix-profile/bin/claude-quota-monitor --mode 5h}}"
 
     [[end.popup.widgets]]
     type = "label"
-    label = "7d: {{300000:/home/user/.nix-profile/bin/claude-quota-monitor --mode 7d}}"
+    label = "7d: {{300000:/home/<user>/.nix-profile/bin/claude-quota-monitor --mode 7d}}"
 ```
-
-## 使い方
-
-- **鉄_bar上**: `CLAUDE XX%` と表示 (5時間または7日の使用率)
-- **クリック**: ポップアップに `5h` と `7d` の両方を表示
-- **モード切り替え**: `claude-quota-toggle` で 5h/7d を切り替え
 
 ## ライセンス
 
-ASL 2.0
+[Apache-2.0](LICENSE)
