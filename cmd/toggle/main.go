@@ -8,6 +8,5 @@ import (
 
 func main() {
 	newMode := state.Toggle()
-	fmt.Printf("Switched to %s mode
-", newMode)
+	fmt.Printf("Switched to %s mode\n", newMode)
 }

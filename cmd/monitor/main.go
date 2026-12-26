@@ -11,8 +11,7 @@ import (
 func main() {
 	usage, err := claude.GetUsage()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error: %v
-", err)
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		fmt.Print("C:ERR")
 		os.Exit(1)
 	}
