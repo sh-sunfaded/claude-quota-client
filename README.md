@@ -9,6 +9,10 @@ Claudeの使用率(直近5時間と7日間)を、ステータスバーの [ironb
 
 環境変数 `CLAUDE_CODE_OAUTH_TOKEN` があれば、そちらを優先します。
 
+## 認証情報の扱い
+
+アクセストークンは、環境変数または `~/.claude/.credentials.json` から読み取ります。使用率を取得する `HTTPS` リクエストの `Authorization` ヘッダーにだけ使い、認証情報ファイルへは書き込みません。送信先は `https://api.anthropic.com/api/oauth/usage` です。
+
 ## インストール
 
 ```sh
